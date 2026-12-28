@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-deep: #0B3027;
+  --color-forest: #123D32;
+  --color-crimson: #B83232;
+  --color-crimson-dark: #932323;
+  --color-gold: #D8B66A;
+  --color-gold-muted: #A68B54;
+  --color-cream: #F8F3E8;
+  --color-snow: #FFFFFF;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0B3027;
+    color: #F8F3E8;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0B3027;
+    color: #F8F3E8;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Premium subtle atmospheric radial lighting */
+.bg-christmas-night {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(216, 182, 106, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 50% at 15% 85%, rgba(184, 50, 50, 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, #07221B 0%, #0B3027 45%, #123D32 100%);
+}
+
+.bg-cream-paper {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(216, 182, 106, 0.12), transparent 45%),
+    #F8F3E8;
+  color: #0B3027;
+}
+
+.glass-emerald {
+  background: rgba(18, 61, 50, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(216, 182, 106, 0.22);
+}
+
+.glass-card-light {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(11, 48, 39, 0.08);
+  box-shadow: 0 12px 32px -12px rgba(11, 48, 39, 0.12);
+}
+
+.gold-hairline {
+  border-color: rgba(216, 182, 106, 0.28);
+}
+
+@keyframes gentle-snow {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(24px, 105vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes wish-float {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(var(--dx1, 14px), var(--dy1, -12px), 0) rotate(var(--rot1, 3deg));
+  }
+  50% {
+    transform: translate3d(var(--dx2, -10px), var(--dy2, 10px), 0) rotate(var(--rot2, -2deg));
+  }
+  75% {
+    transform: translate3d(var(--dx3, 12px), var(--dy3, 6px), 0) rotate(var(--rot3, 2deg));
+  }
+}
+
+.animate-wish-float {
+  animation: wish-float var(--float-duration, 14s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.animate-wish-paused {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-wish-float {
+    animation: none !important;
+  }
+}
